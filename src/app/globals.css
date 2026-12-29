@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --vf-ice: #f3f5f4;
+  --vf-white: #ffffff;
+  --vf-mineral: #e7ecea;
+  --vf-graphite: #0b1412;
+  --vf-graphite-soft: #14221f;
+  --vf-emerald: #0f5c4d;
+  --vf-mint: #16a085;
+  --vf-amber: #c47a3b;
+  --vf-muted: #52615c;
+  --vf-grid: rgba(11, 20, 18, 0.065);
+  --vf-border: rgba(11, 20, 18, 0.11);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--vf-ice);
+  --color-foreground: var(--vf-graphite);
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--vf-ice);
+  color: var(--vf-graphite);
+  scroll-behavior: auto;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--vf-ice);
+  color: var(--vf-graphite);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(15, 92, 77, 0.16);
+  color: var(--vf-graphite);
+}
+
+.font-display {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+/* Visible Swiss technical grid */
+.swiss-grid {
+  background-image:
+    linear-gradient(to right, var(--vf-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--vf-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.swiss-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(11, 20, 18, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
